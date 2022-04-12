@@ -7,6 +7,8 @@ You can use this to create your Billing Plan(s) from CLI. You'll find explanatio
 ```yml
 title: Sample
 public: true
+types:
+  - ione
 resources:
   - key: cpu
     kind: 1
