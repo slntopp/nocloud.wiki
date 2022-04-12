@@ -6,11 +6,10 @@ You can use this to create your Billing Plan(s) from CLI. You'll find explanatio
 
 ```yml
 title: Sample
+type: ione
 public: true
-types:
-  - ione
 resources:
-  - key: cpu
+  - key: cpu # Resource Conf
     kind: 1
     price: 0.1
     period: 3600
@@ -19,14 +18,14 @@ resources:
       - 3
       - 4
       - 7
-  - key: ip
+  - key: ip # Resource Conf
     kind: 2
     price: 10
     period: 2592000
     except: true
     on:
       - 5
-  - key: suspension_fee
+  - key: suspension_fee # Resource Conf
     kind: 1
     price: 0.01
     period: 3600
@@ -42,3 +41,36 @@ To make it easier, let's describe this billing plan in words.
 1. NoCloud will postfactum hourly calculate and deduce 0.1 [NCU](Definitions#ncu) if instance is in the state `RUNNING`, `FAILURE` or `OPERATION`
 2. NoCloud will deduce 10 [NCU](Definitions#ncu) for IP address every 30 days unless state is `DELETED`
 3. NoCloud will postfactum hourly deduce 0.01[NCU](Definitions#ncu) if instance is in the state `SUSPENDED`
+
+## Template Fields Descriptions
+
+### Title
+
+Just a Billing Plan title, call it something understandable to customer
+
+### Type
+
+Instance (driver) type this Billing Plan is applicable to
+
+### Public
+
+If set to true will be available to everyone in this NoCloud setup, if false will be available only to those, whose Namespace has a link to this Plan
+
+### Resources: ResourceConf
+
+#### Key
+
+Resource key, possible values are defined by driver, e.g. for driver `ione` it is `cpu`, `ram`, `ip`, `drive_x` (may be updated)
+
+#### Kind
+
+Kind according to [enum Kind](https://github.com/slntopp/nocloud/blob/fcb017c0e9c079170c2931713c5645fc5befae3a/pkg/billing/proto/billing.proto#L37-L41).
+
+1. POST-PAID - use first, pay after
+2. PRE-PAID - pay first and use
+
+#### Price
+
+Resource Price per Period
+
+#### Period
