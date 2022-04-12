@@ -71,6 +71,15 @@ Kind according to [enum Kind](https://github.com/slntopp/nocloud/blob/fcb017c0e9
 
 #### Price
 
-Resource Price per Period
+Resource Price per [Period](#period) in [NCU](Definitions#ncu). Depending on a drive and [on](#on) setting, maybe either always applied or be recalculated with usage history(e.g. if instance was RUNNING only 30 minutes of hour, only half-Price will be deduced)
 
 #### Period
+
+Billing Period in Seconds, driver supposed to generate [Records]() every `period` seconds.
+
+#### Except and On
+
+On is a list of States. If instance is in the State listed in `on`, record is to be generated.
+
+If Except is set to `true`, then logic would be inverted. Record is to be generated if State is NOT listed in `on`
+
