@@ -14,7 +14,7 @@ resources:
     price: 0.1
     period: 3600
     except: false
-    on:
+    "on": # Note the quotes, many yaml parsers treat on as true
       - 3
       - 4
       - 7
@@ -23,14 +23,14 @@ resources:
     price: 10
     period: 2592000
     except: true
-    on:
+    on: # Note the quotes, many yaml parsers treat on as true
       - 5
   - key: suspension_fee # Resource Conf
     kind: 1
     price: 0.01
     period: 3600
     except: false
-    on:
+    on: # Note the quotes, many yaml parsers treat on as true
      - 6
 ```
 
