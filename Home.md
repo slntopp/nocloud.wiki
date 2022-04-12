@@ -1,1 +1,1 @@
-Welcome to the nocloud wiki!
+Welcome to the NoCloud wiki!
