@@ -1,3 +1,5 @@
+Billing Plan is a per-resource Billing Model configuration. It defines instance billable resources, their prices, conditions and other things. Resources available to be billed are defined by drivers.
+
 # Template
 
 You can use this to create your Billing Plan(s) from CLI. You'll find explanations per field below the template.
