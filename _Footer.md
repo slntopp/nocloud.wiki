@@ -1,3 +1,7 @@
+## Broken links, typos, etc in Wiki Articles
+
+Just open an issue right away. Don't forget to add link to the article and problem location
+
 ## Contact
 
 * If you have a question or suggestion - start a thread at [Discussions](https://github.com/slntopp/nocloud/discussions)
