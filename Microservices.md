@@ -149,6 +149,7 @@ Environment variables:
 * **DB_CRED** - [ArangoDB](#db) credentials as `username:password`
 * **DRIVERS** - comma-separated list of drivers hosts like `driverX:port,driverY:port`
 * **SETTINGS_HOST** - [Settings service](#settings) host
+* **BILLING_HIST** - [Billing service](#billing) host
 * **STATES_HOST** - [States manager](#states) host
 
 Networks:
