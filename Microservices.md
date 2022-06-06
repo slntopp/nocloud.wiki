@@ -22,7 +22,7 @@
 
 Well, Traefik routes trafik, you coudn't see that coming.
 
-However, you can refer to [Running Localy section](/Home#running-localy) at README file to see how to set it up.
+However, you can refer to [Running Localy section](Home#running-localy) at README file to see how to set it up.
 
 > See [Traefik Docs](https://doc.traefik.io/traefik/) for more info.
 
@@ -52,7 +52,7 @@ This is the default "routing table" shown considering you're running locally(Pro
 * http - port 80
 * grpc - port 8000
 
-> See [this article](/Production) for Production setup scenario example.
+> See [this article](Production) for Production setup scenario example.
 
 ## DataBase
 
@@ -157,7 +157,7 @@ Networks:
 
 ## Services Registry
 
-Manages NoCloud Services in DB, initiates deployments to Services Providers, checks for Instances [Billing Plans](/Billing-Plans) and runs Services consistency check Routine.
+Manages NoCloud Services in DB, initiates deployments to Services Providers, checks for Instances [Billing Plans](Billing-Plans) and runs Services consistency check Routine.
 
 > See this API reference: [Services Registry API](https://github.com/slntopp/nocloud/tree/master/pkg/services/proto/services.proto)
 
@@ -212,7 +212,7 @@ Networks:
 
 ## Billing
 
-Manages NoCloud [Billing Plans](/Billing-Plans), Transactions and Records, runs Routines.
+Manages NoCloud [Billing Plans](Billing-Plans), Transactions and Records, runs Routines.
 
 > See this API reference: [Billing API](https://github.com/slntopp/nocloud/tree/master/pkg/billing/proto/billing.proto)
 
