@@ -24,7 +24,7 @@ Well, Traefik routes trafik, you coudn't see that coming.
 
 However, you can refer to [Running Localy section](/Home#running-localy) at README file to see how to set it up.
 
-> See [Traefik docs](https://doc.traefik.io/traefik/) for more info.
+> See [Traefik Docs](https://doc.traefik.io/traefik/) for more info.
 
 This is the default "routing table" shown considering you're running locally(Production setup would basically replace `nocloud.local` domain with your base domain).
 
