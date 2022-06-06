@@ -1,7 +1,7 @@
 # Overview
 
 * [Notes on how to read this doc](#notes)
-* [Proxy - Just Nginx instance to proxy gRPC and HTTP connections](#proxy)
+* [Proxy - Traefik Instance](#proxy)
 * [DataBase](#database)
 * [Health - Provides minimal API for Health checks](#health)
 * [API Server WEB - Provides gRPC Gateway - REST API](#api-server-web)
