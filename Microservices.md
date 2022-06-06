@@ -31,6 +31,7 @@ This is the default "routing table" shown considering you're running locally(Pro
 > See links in [Overview](#overview), like [Billing Machine](#billing)
 
 ```shell
+# Entrypoint - Host/Domain - Path
 ┌── grpc
 │   └── api.nocloud.local
 │       ├── /nocloud.billing -> Billing Machine
@@ -42,10 +43,10 @@ This is the default "routing table" shown considering you're running locally(Pro
 │       ├── /nocloud.services_providers -> Services Providers(SP) Registry
 │       └── /nocloud.settings -> Settings Manager
 └── http
-    ├── api.nocloud.local
-    ├── db.nocloud.local
-    ├── rbmq.nocloud.local
-    └── traefik.nocloud.local
+    ├── api.nocloud.local -> API Server WEB
+    ├── db.nocloud.local -> ArangoDB UI
+    ├── rbmq.nocloud.local -> RabbitMQ Manager UI
+    └── traefik.nocloud.local -> Traefik Dashboard
 ```
 
 * http - port 80
