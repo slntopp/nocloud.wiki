@@ -20,25 +20,44 @@
 
 ## Proxy
 
-See [container image reference](https://hub.docker.com/_/nginx) for more infos.
+Well, Traefik routes trafik, you coudn't see that coming.
 
-By default these templates are used:
+However, you can refer to [Running Localy section](/Home#running-localy) at README file to see how to set it up.
 
-* [Local installation](https://github.com/slntopp/nocloud/tree/master/proxy)
-* [Public deployment](https://github.com/slntopp/nocloud/tree/master/examples/nocloud_public/proxy)
+> See [Traefik docs](https://doc.traefik.io/traefik/) for more info.
+
+This is the default "routing table" shown considering you're running locally(Production setup would basically replace `nocloud.local` domain with your base domain).
+
+> See links in [Overview](#overview), like [Billing Machine](#billing)
+
+```shell
+┌── grpc
+│   └── api.nocloud.local
+│       ├── /nocloud.billing -> Billing Machine
+│       ├── /nocloud.dns -> DNS Manager
+│       ├── /nocloud.edge -> Edge service
+│       ├── /nocloud.instances -> Services Registry
+│       ├── /nocloud.services -> Services Registry
+│       ├── /nocloud.registry -> Registry
+│       ├── /nocloud.services_providers -> Services Providers(SP) Registry
+│       └── /nocloud.settings -> Settings Manager
+└── http
+    ├── api.nocloud.local
+    ├── db.nocloud.local
+    ├── rbmq.nocloud.local
+    └── traefik.nocloud.local
+```
+
+* http - port 80
+* grpc - port 8000
+
+> See [this article](/Production) for Production setup scenario example.
 
 ## DataBase
 
 [ArangoDB](https://www.arangodb.com) is the DataBase back-end for NoCloud.
 
-Default schema of Collections and Graphs is stored [here](https://github.com/slntopp/nocloud/tree/master/database). These should be provided upon start like:
-
-```yml
-volumes:
-  database/schemes/:/docker-entrypoint-initdb.d/dumps/nocloud/
-```
-
-Also, there is a "hack" to spin up them dynamically [here](https://github.com/slntopp/nocloud/tree/master/tools/db/db.go).
+Collections and indices are mostly created in runtime(once the other services are up and running), so you won't need any further interactions. But if you need to, UI is always available at [`db.nocloud.local`](http://db.nocloud.local) or
 
 ### Updates
 
@@ -87,10 +106,12 @@ Each of NoCloud microservices implements gRPC Service `InternalProbeService`. Th
 
 ## API Server WEB
 
-Provides gRPC Gateway - REST API.
+Provides gRPC Gateway - REST API and serves Admin UI static files.
 
 * See [grpc-gateway](https://github.com/grpc-ecosystem/grpc-gateway) for tech. reference
 * See proto files and [this reference](https://github.com/slntopp/nocloud/tree/master/api.swagger.json) for REST API description
+
+Admin UI is accessible at [`api.nocloud.local/admin`](http://api.nocloud.local/admin)
 
 ### Container
 
