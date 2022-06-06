@@ -1,5 +1,3 @@
-Welcome to the NoCloud wiki!
-
 # NoCloud
 
 Cloud-native Open-Source Cloud Management Framework
