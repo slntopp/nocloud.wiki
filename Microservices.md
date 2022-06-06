@@ -109,8 +109,10 @@ Each of NoCloud microservices implements gRPC Service `InternalProbeService`. Th
 
 Provides gRPC Gateway - REST API and serves Admin UI static files.
 
-* See [grpc-gateway](https://github.com/grpc-ecosystem/grpc-gateway) for tech. reference
-* See proto files and [this reference](https://github.com/slntopp/nocloud/tree/master/api.swagger.json) for REST API description
+> * See [grpc-gateway](https://github.com/grpc-ecosystem/grpc-gateway) for tech reference
+
+Reference:
+> See proto files and [this reference](https://github.com/slntopp/nocloud/tree/master/api.swagger.json) for REST API description
 
 Admin UI is accessible at [`api.nocloud.local/admin`](http://api.nocloud.local/admin)
 
@@ -130,11 +132,11 @@ Networks:
 
 Manages NoCloud Accounts and Namespaces in DB, Permissions, Authorization mechanisms, makes tokens
 
-See this protos for API reference:
-
-* [Registry API](https://github.com/slntopp/nocloud/tree/master/pkg/registry/proto/registry.proto)
-* [Accounts types](https://github.com/slntopp/nocloud/tree/master/pkg/registry/proto/accounts/accounts.proto)
-* [Namespaces types](https://github.com/slntopp/nocloud/tree/master/pkg/registry/proto/namespaces/namespaces.proto)
+> See this protos for API reference:
+>
+> * [Registry API](https://github.com/slntopp/nocloud/tree/master/pkg/registry/proto/registry.proto)
+> * [Accounts types](https://github.com/slntopp/nocloud/tree/master/pkg/registry/proto/accounts/accounts.proto)
+> * [Namespaces types](https://github.com/slntopp/nocloud/tree/master/pkg/registry/proto/namespaces/namespaces.proto)
 
 ### Container
 
@@ -157,7 +159,7 @@ Networks:
 
 Manages NoCloud Services in DB, initiates deployments to Services Providers, checks for Instances [Billing Plans](/Billing-Plans) and runs Services consistency check Routine.
 
-See this API reference: [Services Registry API](https://github.com/slntopp/nocloud/tree/master/pkg/services/proto/services.proto)
+> See this API reference: [Services Registry API](https://github.com/slntopp/nocloud/tree/master/pkg/services/proto/services.proto)
 
 Routine updates Service document with Instances UUIDs index and stores their latest State from [State manager](#states)
 
@@ -185,7 +187,7 @@ Networks:
 
 Manages NoCloud Services Providers in DB, runs Monitoring routine.
 
-See this API reference: [Services Providers Registry API](https://github.com/slntopp/nocloud/tree/master/pkg/services_providers/proto/services_providers.proto)
+> See this API reference: [Services Providers Registry API](https://github.com/slntopp/nocloud/tree/master/pkg/services_providers/proto/services_providers.proto)
 
 Routine triggers Monitoring action with each Services Provider registered.
 
@@ -212,7 +214,7 @@ Networks:
 
 Manages NoCloud [Billing Plans](/Billing-Plans), Transactions and Records, runs Routines.
 
-See this API reference: [Billing API](https://github.com/slntopp/nocloud/tree/master/pkg/billing/proto/billing.proto)
+> See this API reference: [Billing API](https://github.com/slntopp/nocloud/tree/master/pkg/billing/proto/billing.proto)
 
 Routine runs two sub routines:
 
@@ -241,7 +243,7 @@ Networks:
 
 Thin API to Redis, stores any kind of state in standard way.
 
-See this API reference: [States API](https://github.com/slntopp/nocloud/tree/master/pkg/states/proto/states.proto)
+> See this API reference: [States API](https://github.com/slntopp/nocloud/tree/master/pkg/states/proto/states.proto)
 
 ### Container
 
@@ -261,7 +263,7 @@ Networks:
 
 This service provides API to let Instances update them selves from location via Instance Tokens.
 
-See this API reference: [Edge API](https://github.com/slntopp/nocloud/tree/master/pkg/edge/proto/edge.proto)
+> See this API reference: [Edge API](https://github.com/slntopp/nocloud/tree/master/pkg/edge/proto/edge.proto)
 
 ### Container
 
@@ -283,7 +285,7 @@ Networks:
 
 Provides API to manage internal DNS using CoreDNS and Redis.
 
-See this API reference: [DNS Manager API](https://github.com/slntopp/nocloud/tree/master/pkg/dns/proto/dns.proto)
+> See this API reference: [DNS Manager API](https://github.com/slntopp/nocloud/tree/master/pkg/dns/proto/dns.proto)
 
 ### Container
 
@@ -302,7 +304,7 @@ Networks:
 
 Provides Thin API to manage platform global settings. Settings are stored in Redis.
 
-See this API reference: [Settings API](https://github.com/slntopp/nocloud/tree/master/pkg/settings/proto/settings.proto)
+> See this API reference: [Settings API](https://github.com/slntopp/nocloud/tree/master/pkg/settings/proto/settings.proto)
 
 ### Container
 
