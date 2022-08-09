@@ -1,7 +1,7 @@
 # Overview
 
 * [Notes on how to read this doc](#notes)
-* [Proxy - Traefik Instance](#proxy)
+* [Proxy - Traefik Instance](#reverse-proxy)
 * [DataBase](#database)
 * [Health - Provides minimal API for Health checks](#health)
 * [API Server WEB - Provides gRPC Gateway - REST API](#api-server-web)
@@ -13,12 +13,13 @@
 * [Edge service](#edge)
 * [DNS Manager](#dns-manager)
 * [Settings Manager](#settings)
+* [Proxy](#proxy)
 
 ## Notes
 
 1. Every NoCloud Microservice Doc section in this page has **Container** section, with all supported enironment variables and requirements listed.
 
-## Proxy
+## Reverse Proxy
 
 Well, Traefik routes trafik, you coudn't see that coming.
 
@@ -319,3 +320,29 @@ Networks:
 * Must be resolvable by [proxy](#proxy)
 * Ultimately must be resolvable by all NoCloud Microservices internally
 * Must resolve given Redis host
+
+## Proxy
+
+Proxies requests to the ServicesProviders API. Mainly WebSockets(for example for VNC).
+
+Accepts connections from `*.proxy.${BASE_DOMAIN}` where `*` is ServicesProvider's UUID.
+
+Socket proxy is available at path `/socket`.
+
+Headers and Query are forwarded.
+
+The Proxy destination URL must be set at ServicesProvider's `ProxyConf` field(`proxy`).
+
+### Container
+
+Environment variables:
+
+* **LOG_LEVEL** - integer between -1 and 5, where -1 is `DEBUG` and 5 is `FATAL`
+* **SIGNING_KEY** - NoCloud JWT Signing Key
+* **DB_HOST** - [ArangoDB](#db) host as `host:port`
+* **DB_CRED** - [ArangoDB](#db) credentials as `username:password`
+
+Networks:
+
+* Must be resolvable by [proxy](#proxy)
+* Must resolve Database
