@@ -38,9 +38,9 @@ resources:
 
 To make it easier, let's describe this billing plan in words.
 
-1. NoCloud will postfactum hourly calculate and deduce 0.1 [NCU](Definitions#ncu) if instance is in the state `RUNNING`, `FAILURE` or `OPERATION`
-2. NoCloud will deduce 10 [NCU](Definitions#ncu) for IP address every 30 days unless state is `DELETED`
-3. NoCloud will postfactum hourly deduce 0.01[NCU](Definitions#ncu) if instance is in the state `SUSPENDED`
+1. NoCloud will postfactum hourly calculate and deduce 0.1 [[NCU|Definitions#ncu]] if instance is in the state `RUNNING`, `FAILURE` or `OPERATION`
+2. NoCloud will deduce 10 [[NCU|Definitions#ncu]] for IP address every 30 days unless state is `DELETED`
+3. NoCloud will postfactum hourly deduce 0.01[[NCU|Definitions#ncu]] if instance is in the state `SUSPENDED`
 
 ## Template Fields Descriptions
 
@@ -71,7 +71,7 @@ Kind according to [enum Kind](https://github.com/slntopp/nocloud/blob/fcb017c0e9
 
 #### Price
 
-Resource Price per [Period](#period) in [NCU](Definitions#ncu). Depending on a drive and [on](#on) setting, maybe either always applied or be recalculated with usage history(e.g. if instance was RUNNING only 30 minutes of hour, only half-Price will be deduced)
+Resource Price per [Period](#period) in [[NCU|Definitions#ncu]]. Depending on a drive and [on](#on) setting, maybe either always applied or be recalculated with usage history(e.g. if instance was RUNNING only 30 minutes of hour, only half-Price will be deduced)
 
 #### Period
 
@@ -82,4 +82,3 @@ Billing Period in Seconds, driver supposed to generate [Records]() every `period
 On is a list of States. If instance is in the State listed in `on`, record is to be generated.
 
 If Except is set to `true`, then logic would be inverted. Record is to be generated if State is NOT listed in `on`
-
