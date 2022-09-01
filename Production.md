@@ -37,3 +37,7 @@ docker-compose up -d
 ## Custom setups
 
 If you need to change something, like shutdown traefik or rabbitmq dashboard, use certificates different from letsenctypt, refer to [Traefik Docs](https://doc.traefik.io/traefik/)
+
+## Operator
+
+If you find some of the maintenance sides too complicated, [[Operator|Operator]] might help.
