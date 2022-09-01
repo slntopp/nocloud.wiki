@@ -145,15 +145,15 @@ Environment variables:
 
 * **LOG_LEVEL** - integer between -1 and 5, where -1 is `DEBUG` and 5 is `FATAL`
 * **SIGNING_KEY** - NoCloud JWT Signing Key
-* **DB_HOST** - [ArangoDB](#db) host as `host:port`
-* **DB_CRED** - [ArangoDB](#db) credentials as `username:password`
+* **DB_HOST** - [ArangoDB](#database) host as `host:port`
+* **DB_CRED** - [ArangoDB](#database) credentials as `username:password`
 * **NOCLOUD_ROOT_PASSWORD** - i guess it's quite self-speaking
 * **SETTINGS_HOST** - [Settings service](#settings) host
 
 Networks:
 
 * Must be resolvable by [proxy](#proxy)
-* Must resolve given [ArangoDB](#db) host
+* Must resolve given [ArangoDB](#database) host
 * Must resolve [Settings](#settings) host
 
 ## Services Registry
@@ -170,8 +170,8 @@ Environment variables:
 
 * **LOG_LEVEL** - integer between -1 and 5, where -1 is `DEBUG` and 5 is `FATAL`
 * **SIGNING_KEY** - NoCloud JWT Signing Key
-* **DB_HOST** - [ArangoDB](#db) host as `host:port`
-* **DB_CRED** - [ArangoDB](#db) credentials as `username:password`
+* **DB_HOST** - [ArangoDB](#database) host as `host:port`
+* **DB_CRED** - [ArangoDB](#database) credentials as `username:password`
 * **DRIVERS** - comma-separated list of [[drivers|Definitions#Drivers]] hosts like `driverX:port,driverY:port`
 * **SETTINGS_HOST** - [Settings service](#settings) host
 * **BILLING_HIST** - [Billing service](#billing) host
@@ -180,7 +180,7 @@ Environment variables:
 Networks:
 
 * Must be resolvable by [proxy](#proxy)
-* Must resolve given [ArangoDB](#db) host
+* Must resolve given [ArangoDB](#database) host
 * Must resolve [Settings](#settings) host
 * Must resolve [States](#states) host
 
@@ -198,8 +198,8 @@ Environment variables:
 
 * **LOG_LEVEL** - integer between -1 and 5, where -1 is `DEBUG` and 5 is `FATAL`
 * **SIGNING_KEY** - NoCloud JWT Signing Key
-* **DB_HOST** - [ArangoDB](#db) host as `host:port`
-* **DB_CRED** - [ArangoDB](#db) credentials as `username:password`
+* **DB_HOST** - [ArangoDB](#database) host as `host:port`
+* **DB_CRED** - [ArangoDB](#database) credentials as `username:password`
 * **DRIVERS** - comma-separated list of [[drivers|Definitions#Drivers]] hosts like `driverX:port,driverY:port`
 * **SETTINGS_HOST** - [Settings service](#settings) host
 * **STATES_HOST** - [States manager](#states) host
@@ -207,7 +207,7 @@ Environment variables:
 Networks:
 
 * Must be resolvable by [proxy](#proxy)
-* Must resolve given [ArangoDB](#db) host
+* Must resolve given [ArangoDB](#database) host
 * Must resolve [Settings](#settings) host
 * Must resolve [States](#states) host
 
@@ -230,14 +230,14 @@ Environment variables:
 
 * **LOG_LEVEL** - integer between -1 and 5, where -1 is `DEBUG` and 5 is `FATAL`
 * **SIGNING_KEY** - NoCloud JWT Signing Key
-* **DB_HOST** - [ArangoDB](#db) host as `host:port`
-* **DB_CRED** - [ArangoDB](#db) credentials as `username:password`
+* **DB_HOST** - [ArangoDB](#database) host as `host:port`
+* **DB_CRED** - [ArangoDB](#database) credentials as `username:password`
 * **SETTINGS_HOST** - [Settings service](#settings) host
 
 Networks:
 
 * Must be resolvable by [proxy](#proxy)
-* Must resolve given [ArangoDB](#db) host
+* Must resolve given [ArangoDB](#database) host
 * Must resolve [Settings](#settings) host
 
 ## States
@@ -256,7 +256,7 @@ Environment variables:
 
 Networks:
 
-* Must be resolvable by [Services registry](#services)
+* Must be resolvable by [Services Registry](#services-registry)
 * Must be resolvable by [SP registry](#sp-registry)
 * Must resolve given Redis host
 
@@ -272,14 +272,14 @@ Environment variables:
 
 * **LOG_LEVEL** - integer between -1 and 5, where -1 is `DEBUG` and 5 is `FATAL`
 * **SIGNING_KEY** - NoCloud JWT Signing Key
-* **DB_HOST** - [ArangoDB](#db) host as `host:port`
-* **DB_CRED** - [ArangoDB](#db) credentials as `username:password`
+* **DB_HOST** - [ArangoDB](#database) host as `host:port`
+* **DB_CRED** - [ArangoDB](#database) credentials as `username:password`
 * **STATES_HOST** - [States manager](#states) host
 
 Networks:
 
 * Must be resolvable by [proxy](#proxy)
-* Must resolve given [ArangoDB](#db) host
+* Must resolve given [ArangoDB](#database) host
 * Must resolve [States](#states) host
 
 ## DNS Manager
@@ -301,7 +301,7 @@ Networks:
 * Must be resolvable by [proxy](#proxy)
 * Must resolve given Redis host
 
-## DNS Manager
+## Settings
 
 Provides Thin API to manage platform global settings. Settings are stored in Redis.
 
@@ -339,8 +339,8 @@ Environment variables:
 
 * **LOG_LEVEL** - integer between -1 and 5, where -1 is `DEBUG` and 5 is `FATAL`
 * **SIGNING_KEY** - NoCloud JWT Signing Key
-* **DB_HOST** - [ArangoDB](#db) host as `host:port`
-* **DB_CRED** - [ArangoDB](#db) credentials as `username:password`
+* **DB_HOST** - [ArangoDB](#database) host as `host:port`
+* **DB_CRED** - [ArangoDB](#database) credentials as `username:password`
 
 Networks:
 
