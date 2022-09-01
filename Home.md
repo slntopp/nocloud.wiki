@@ -56,7 +56,7 @@ See [this doc](examples/nocloud_public/README.md) to learn how to deploy NoCloud
 
 In order to make NoCloud an actual Cloud orchestration platform, it needs drivers, which would help creating groups and instances.
 
-[[Read more about drivers|Definitions#drivers]]
+[[Read more about drivers|Definitions#driver]]
 
 ### How to Add driver
 

@@ -172,7 +172,7 @@ Environment variables:
 * **SIGNING_KEY** - NoCloud JWT Signing Key
 * **DB_HOST** - [ArangoDB](#database) host as `host:port`
 * **DB_CRED** - [ArangoDB](#database) credentials as `username:password`
-* **DRIVERS** - comma-separated list of [[drivers|Definitions#drivers]] hosts like `driverX:port,driverY:port`
+* **DRIVERS** - comma-separated list of [[drivers|Definitions#driver]] hosts like `driverX:port,driverY:port`
 * **SETTINGS_HOST** - [Settings service](#settings) host
 * **BILLING_HIST** - [Billing service](#billing) host
 * **STATES_HOST** - [States manager](#states) host
@@ -200,7 +200,7 @@ Environment variables:
 * **SIGNING_KEY** - NoCloud JWT Signing Key
 * **DB_HOST** - [ArangoDB](#database) host as `host:port`
 * **DB_CRED** - [ArangoDB](#database) credentials as `username:password`
-* **DRIVERS** - comma-separated list of [[drivers|Definitions#drivers]] hosts like `driverX:port,driverY:port`
+* **DRIVERS** - comma-separated list of [[drivers|Definitions#driver]] hosts like `driverX:port,driverY:port`
 * **SETTINGS_HOST** - [Settings service](#settings) host
 * **STATES_HOST** - [States manager](#states) host
 

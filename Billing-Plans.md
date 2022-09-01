@@ -52,7 +52,7 @@ Just a Billing Plan title, call it something understandable to customer
 
 #### Type
 
-Instance ([[drivers|Definitions#drivers]]) type this Billing Plan is applicable to
+Instance ([[drivers|Definitions#driver]]) type this Billing Plan is applicable to
 
 #### Public
 
@@ -62,7 +62,7 @@ If set to true will be available to everyone in this NoCloud setup, if false wil
 
 ##### Key
 
-Resource key, possible values are defined by [[drivers|Definitions#drivers]], e.g. for driver `ione` it is `cpu`, `ram`, `ip`, `drive_x` (may be updated)
+Resource key, possible values are defined by [[drivers|Definitions#driver]], e.g. for driver `ione` it is `cpu`, `ram`, `ip`, `drive_x` (may be updated)
 
 ##### Kind
 
