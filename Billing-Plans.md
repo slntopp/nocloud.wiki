@@ -1,6 +1,8 @@
-Billing Plan is a per-resource Billing Model configuration. It defines instance billable resources, their prices, conditions and other things. Resources available to be billed are defined by drivers.
+# Billing Plan
 
-# Template
+is a per-resource Billing Model configuration. It defines instance billable resources, their prices, conditions and other things. Resources available to be billed are defined by drivers.
+
+## Template
 
 You can use this to create your Billing Plan(s) from CLI. You'll find explanations per field below the template.
 
@@ -34,7 +36,7 @@ resources:
      - 6
 ```
 
-## Template Description
+### Template Description
 
 To make it easier, let's describe this billing plan in words.
 
@@ -42,42 +44,42 @@ To make it easier, let's describe this billing plan in words.
 2. NoCloud will deduce 10 [[NCU|Definitions#ncu]] for IP address every 30 days unless state is `DELETED`
 3. NoCloud will postfactum hourly deduce 0.01[[NCU|Definitions#ncu]] if instance is in the state `SUSPENDED`
 
-## Template Fields Descriptions
+### Template Fields Descriptions
 
-### Title
+#### Title
 
 Just a Billing Plan title, call it something understandable to customer
 
-### Type
+#### Type
 
-Instance (driver) type this Billing Plan is applicable to
+Instance ([[drivers|Definitions#Drivers]]) type this Billing Plan is applicable to
 
-### Public
+#### Public
 
 If set to true will be available to everyone in this NoCloud setup, if false will be available only to those, whose Namespace has a link to this Plan
 
-### Resources: ResourceConf
+#### Resources: ResourceConf
 
-#### Key
+##### Key
 
-Resource key, possible values are defined by driver, e.g. for driver `ione` it is `cpu`, `ram`, `ip`, `drive_x` (may be updated)
+Resource key, possible values are defined by [[drivers|Definitions#Drivers]], e.g. for driver `ione` it is `cpu`, `ram`, `ip`, `drive_x` (may be updated)
 
-#### Kind
+##### Kind
 
 Kind according to [enum Kind](https://github.com/slntopp/nocloud/blob/fcb017c0e9c079170c2931713c5645fc5befae3a/pkg/billing/proto/billing.proto#L37-L41).
 
 1. POST-PAID - use first, pay after
 2. PRE-PAID - pay first and use
 
-#### Price
+##### Price
 
-Resource Price per [Period](#period) in [[NCU|Definitions#ncu]]. Depending on a drive and [on](#on) setting, maybe either always applied or be recalculated with usage history(e.g. if instance was RUNNING only 30 minutes of hour, only half-Price will be deduced)
+Resource Price per [Period](#period) in [[NCU|Definitions#ncu]]. Depending on a driver and [on](#on) setting, maybe either always applied or be recalculated with usage history(e.g. if instance was RUNNING only 30 minutes of hour, only half-Price will be deduced)
 
-#### Period
+##### Period
 
 Billing Period in Seconds, driver supposed to generate [Records]() every `period` seconds.
 
-#### Except and On
+##### Except and On
 
 On is a list of States. If instance is in the State listed in `on`, record is to be generated.
 
