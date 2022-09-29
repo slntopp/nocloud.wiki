@@ -31,7 +31,7 @@ In order to generate certs you ought to write your email address in `traefik.yml
 ## Start service
 
 ```shell
-docker-compose up -d
+docker compose up -d
 ```
 
 ## Custom setups
