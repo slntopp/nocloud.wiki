@@ -65,7 +65,7 @@ In order to make NoCloud an actual Cloud orchestration platform, it needs driver
 2. Add your driver to `services-registry` and `sp-registry` into env variable `DRIVERS`
 3. Start
 
-See and try [this sample compose with IONe driver](examples/nocloud_n_ione/docker-compose.yml)
+See and try [this sample compose with IONe driver](https://github.com/slntopp/nocloud/blob/master/examples/nocloud_n_ione/docker-compose.yml)
 
 ### List of supported drivers
 
