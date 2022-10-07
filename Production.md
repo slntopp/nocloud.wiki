@@ -1,4 +1,4 @@
-# Running in Production(Public)
+# Starting Up NoCloud publicly
 
 ## Navigate to your server shell
 
@@ -12,9 +12,13 @@
 
 `git clone https://github.com/slntopp/nocloud`
 
-## Navigate to public deployment assets dir
+## Naviage to the directory you want to deploy
 
-`cd examples/nocloud_public`
+Create an empty directory, we suggest `deployment`(meaning the example configs are using that name)
+
+## Copy the assets
+
+`cp -r path/to/nocloud/examples/nocloud_public/* ./`
 
 ## Fill in .env file
 
@@ -26,18 +30,20 @@ If you want to access Traefik dashaboard you'd need to white list your IP addres
 
 In order to generate certs you ought to write your email address in `traefik.yml`
 
-> You might also need to `chmod 600 letsencrypt/acme.json`
+> You might also need to `chmod 600 letsenctypt/acme.json`
 
 ## Start service
 
 ```shell
-docker compose up -d
+docker-compose up -d
 ```
 
-## Custom setups
+## Proxy and Wildcard domains
 
-If you need to change something, like shutdown traefik or rabbitmq dashboard, use certificates different from letsenctypt, refer to [Traefik Docs](https://doc.traefik.io/traefik/)
-
-## Operator
-
-If you find some of the maintenance sides too complicated, [[Operator|Operator]] might help.
+1. Stop traefik
+2. Uncomment `iproxy` service in `docker-compose.yml`
+3. `docker compose up -d iproxy`
+4. Enable debug logs in `traefik.yml`
+5. `docker compose run -it traefik`
+6. Follow the instructions from traefik logs to perform DNS challenge
+7. Once done, exit traefik and do `docker compose up -d` one more time
