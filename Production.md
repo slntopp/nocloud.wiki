@@ -44,6 +44,6 @@ docker compose up -d
 2. Uncomment `iproxy` service in `docker-compose.yml`
 3. `docker compose up -d iproxy`
 4. Enable debug logs in `traefik.yml`
-5. `docker compose run -it traefik`
+5. `docker compose run -it proxy`
 6. Follow the instructions from traefik logs to perform DNS challenge
 7. Once done, exit traefik and do `docker compose up -d` one more time
