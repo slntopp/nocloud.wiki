@@ -9,7 +9,6 @@
 * [Services Registry](#services-registry)
 * [Services Providers(SP) Registry](#sp-registry)
 * [Billing Machine](#billing)
-* [States Manager](#states)
 * [Edge service](#edge)
 * [DNS Manager](#dns-manager)
 * [Settings Manager](#settings)
@@ -239,26 +238,6 @@ Networks:
 * Must be resolvable by [proxy](#proxy)
 * Must resolve given [ArangoDB](#database) host
 * Must resolve [Settings](#settings) host
-
-## States
-
-Thin API to Redis, stores any kind of state in standard way.
-
-> See this API reference: [States API](https://github.com/slntopp/nocloud/tree/master/pkg/states/proto/states.proto)
-
-### Container
-
-Environment variables:
-
-* **LOG_LEVEL** - integer between -1 and 5, where -1 is `DEBUG` and 5 is `FATAL`
-* **SIGNING_KEY** - NoCloud JWT Signing Key
-* **REDIS_HOST** - Redis host like host:port
-
-Networks:
-
-* Must be resolvable by [Services Registry](#services-registry)
-* Must be resolvable by [SP registry](#sp-registry)
-* Must resolve given Redis host
 
 ## Edge
 
